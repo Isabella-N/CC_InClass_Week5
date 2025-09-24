@@ -19,7 +19,7 @@ const cart = [
 const customerType = "member";
 
 function getCategoryDiscount (category) {
-    for (let product of products) {
+    for (let price of products) {
         switch (category) {
             case "gear":
                 return 0.10
@@ -39,6 +39,24 @@ function getCategoryDiscount (category) {
     }}
 }
 
-console.log(getCategoryDiscount);
+function priceAfterCategoryDiscount (product) {
+    return product.price * (1- getCategoryDiscount(product.category))
+}
 
-//function priceAfterCategoryDiscount (product) {
+function findProductById (id) {
+    return products.find(product => product.id === id)
+    return product || "null"
+}
+
+console.log(findProductById(202));
+
+function lineItemTotal (cartItem) {
+    let findProductById(id) 
+    return findProductById(id) * priceAfterCategoryDiscount(product)
+}
+
+console.log (lineItemTotal(cart[1]));
+
+function orderSubtotal (cart) {
+    return 
+}
